@@ -6,6 +6,7 @@ import { html, page } from './layout.js';
 import * as login from './pages/login.js';
 import * as expenses from './pages/expenses.js';
 import * as review from './pages/review.js';
+import * as team from './pages/team.js';
 
 const MAX_BODY_BYTES = 10_000;
 
@@ -18,6 +19,8 @@ const routes = {
   'POST /expenses': [expenses.create, 'user'],
   'GET /review': [review.list, 'admin'],
   'POST /review/decide': [review.decide, 'admin'],
+  'GET /team': [team.list, 'admin'],
+  'POST /team/limit': [team.setLimit, 'admin'],
   'GET /api/me': [me, 'user'],
   'GET /health': [health, 'public'],
 };

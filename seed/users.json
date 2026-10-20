@@ -4,20 +4,23 @@
     "email": "admin@example.com",
     "password": "demo-admin-pass",
     "name": "Ada Admin",
-    "role": "admin"
+    "role": "admin",
+    "limitCents": 50000
   },
   {
     "id": 2,
     "email": "member@example.com",
     "password": "demo-member-pass",
     "name": "Max Member",
-    "role": "member"
+    "role": "member",
+    "limitCents": 20000
   },
   {
     "id": 3,
     "email": "newcomer@example.com",
     "password": "demo-newcomer-pass",
     "name": "Nell Newcomer",
-    "role": "member"
+    "role": "member",
+    "limitCents": 10000
   }
 ]

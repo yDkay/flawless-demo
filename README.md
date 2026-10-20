@@ -21,17 +21,18 @@ Then open http://localhost:3100 and sign in as one of the test users below.
 
 These are test values for this local app only. They are seeded from `seed/users.json` on every start.
 
-| Email | Password | Role | Seeded data |
-|---|---|---|---|
-| `admin@example.com` | `demo-admin-pass` | admin | One approved expense. Can open Review. |
-| `member@example.com` | `demo-member-pass` | member | Four expenses: one approved, two pending, one rejected. |
-| `newcomer@example.com` | `demo-newcomer-pass` | member | No expenses yet. |
+| Email | Password | Role | Limit | Seeded data |
+|---|---|---|---|---|
+| `admin@example.com` | `demo-admin-pass` | admin | $500 | One approved expense. Can open Review and Team. |
+| `member@example.com` | `demo-member-pass` | member | $200 | Four expenses: one approved, two pending, one rejected. |
+| `newcomer@example.com` | `demo-newcomer-pass` | member | $100 | No expenses yet. |
 
 ## Screens
 
 - **Sign in** (`/login`): email and password.
-- **My expenses** (`/`): a form to add an expense (title, amount, category) and the list of your own expenses with their status.
+- **My expenses** (`/`): your spending limit (Used, Limit, Left), a form to add an expense (title, amount, category) and the list of your own expenses with their status.
 - **Review** (`/review`, admins only): every expense waiting for review, with Approve and Reject, and the ones already decided.
+- **Team** (`/team`, admins only): every user with what they have used and their limit, and a form to change each limit.
 
 `GET /health` answers `{"ok":true}` and `GET /api/me` answers the signed-in user, for scripts.
 

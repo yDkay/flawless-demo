@@ -61,3 +61,16 @@ th { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
 .errors { color: var(--bad); background: #fdecea; border: 1px solid #f5c6c2; border-radius: 6px; padding: 8px 12px 8px 28px; }
 p.errors { padding-left: 12px; }
 .empty, .hint { color: var(--muted); }
+
+.usage { margin-bottom: 20px; }
+.usage dl { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.usage dl div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 10px 16px; min-width: 120px; }
+.usage dt { font-size: 0.85rem; color: var(--muted); }
+.usage dd { margin: 2px 0 0; font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.usage .hint { margin: 8px 0 0; font-size: 0.85rem; }
+
+td .errors { margin: 6px 0 0; font-size: 0.85rem; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}

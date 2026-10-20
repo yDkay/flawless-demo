@@ -1,6 +1,7 @@
 import { html, raw } from '../layout.js';
 import { formatMoney, parseAmount, MAX_EXPENSE_CENTS } from '../money.js';
 import { STATUS_LABELS } from '../status.js';
+import { usedCents, leftCents, fitsLimit } from '../limits.js';
 
 export const CATEGORIES = ['Travel', 'Meals', 'Supplies', 'Other'];
 
@@ -23,10 +24,23 @@ function table(expenses) {
     </table>`;
 }
 
+function usage(user, expenses) {
+  return html`
+    <section class="usage" aria-label="Spending limit">
+      <dl>
+        <div><dt>Used</dt><dd>${formatMoney(usedCents(expenses))}</dd></div>
+        <div><dt>Limit</dt><dd>${formatMoney(user.limitCents)}</dd></div>
+        <div><dt>Left</dt><dd>${formatMoney(leftCents(user, expenses))}</dd></div>
+      </dl>
+      <p class="hint">Used counts your pending and approved expenses.</p>
+    </section>`;
+}
+
 function view(ctx, { input = {}, errors = [] } = {}) {
   const expenses = ctx.store.expensesFor(ctx.user.id);
   return html`
     <h1>My expenses</h1>
+    ${usage(ctx.user, expenses)}
     <section class="card">
       <h2>New expense</h2>
       ${errors.length ? html`<ul class="errors" role="alert">${errors.map((e) => html`<li>${e}</li>`)}</ul>` : ''}
@@ -74,6 +88,9 @@ export function create(ctx) {
   else if (amountCents === 0) errors.push('The amount must be more than $0.00.');
   else if (amountCents > MAX_EXPENSE_CENTS) errors.push(`The amount can be at most ${formatMoney(MAX_EXPENSE_CENTS)}.`);
   if (!CATEGORIES.includes(input.category)) errors.push('Pick a category.');
+  if (!errors.length && !fitsLimit(ctx.user, ctx.store.expensesFor(ctx.user.id), amountCents)) {
+    errors.push(`This expense would take you over your limit of ${formatMoney(ctx.user.limitCents)}.`);
+  }
 
   if (errors.length) return ctx.render(422, { title: 'My expenses', body: view(ctx, { input, errors }) });
 

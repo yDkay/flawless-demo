@@ -29,7 +29,7 @@ function nav(user) {
   return html`
     <nav aria-label="Main">
       <a href="/">My expenses</a>
-      ${user.role === 'admin' ? html`<a href="/review">Review</a>` : ''}
+      ${user.role === 'admin' ? html`<a href="/review">Review</a><a href="/team">Team</a>` : ''}
     </nav>
     <div class="who">
       <span>Signed in as ${user.name} (${user.role})</span>

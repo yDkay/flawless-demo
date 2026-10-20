@@ -66,5 +66,11 @@ export function createStore() {
       if (expense) expense.status = status;
       return expense;
     },
+
+    setLimit(id, limitCents) {
+      const user = this.getUser(id);
+      if (user) user.limitCents = limitCents;
+      return user;
+    },
   };
 }
