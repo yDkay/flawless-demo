@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "userId": 1,
+    "title": "Conference ticket",
+    "category": "Travel",
+    "amountCents": 15000,
+    "date": "2026-09-02",
+    "status": "approved"
+  },
+  {
+    "id": 2,
+    "userId": 2,
+    "title": "Train to workshop",
+    "category": "Travel",
+    "amountCents": 4000,
+    "date": "2026-09-08",
+    "status": "approved"
+  },
+  {
+    "id": 3,
+    "userId": 2,
+    "title": "Team lunch",
+    "category": "Meals",
+    "amountCents": 2550,
+    "date": "2026-09-15",
+    "status": "pending"
+  },
+  {
+    "id": 4,
+    "userId": 2,
+    "title": "Monitor stand",
+    "category": "Supplies",
+    "amountCents": 6000,
+    "date": "2026-09-18",
+    "status": "rejected"
+  },
+  {
+    "id": 5,
+    "userId": 2,
+    "title": "Printer paper",
+    "category": "Supplies",
+    "amountCents": 1200,
+    "date": "2026-09-22",
+    "status": "pending"
+  }
+]

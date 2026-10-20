@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "email": "admin@example.com",
+    "password": "demo-admin-pass",
+    "name": "Ada Admin",
+    "role": "admin"
+  },
+  {
+    "id": 2,
+    "email": "member@example.com",
+    "password": "demo-member-pass",
+    "name": "Max Member",
+    "role": "member"
+  },
+  {
+    "id": 3,
+    "email": "newcomer@example.com",
+    "password": "demo-newcomer-pass",
+    "name": "Nell Newcomer",
+    "role": "member"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "flawless-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Team Expenses: a small local web app to try the Flawless QA plugin on.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node --watch server.js",
+    "test": "node --test"
+  }
+}
