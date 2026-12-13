@@ -1,6 +1,6 @@
 # Team Expenses: a demo app for Flawless
 
-Team Expenses is a small web app to try Flawless, the Claude Code QA plugin, on. People add their expenses. An admin approves or rejects them.
+Team Expenses is a small web app to try [Flawless](https://github.com/yDkay/flawless), the Claude Code QA plugin, on. People add their expenses. An admin approves or rejects them.
 
 It runs on your machine only. It needs Node 20 or newer and nothing else: no dependencies, no database, no Docker, no accounts, and no network calls.
 
